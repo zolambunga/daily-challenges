@@ -15,11 +15,11 @@ def verificar(l1, l2, l3):
 
 def main():
     try:
-        l1 = int(input('insira o valor do primeiro lado: '))
-        l2 = int(input('insira o valor do segundo lado: '))
-        l3 = int(input('insira o valor do terceiro lado: '))
+        l1 = float(input('insira o valor do primeiro lado: '))
+        l2 = float(input('insira o valor do segundo lado: '))
+        l3 = float(input('insira o valor do terceiro lado: '))
     except ValueError:
-            print('INSIRA APENAS NÚMEROS!')
+            print('INSIRA APENAS NÚMEROS DECIMAIS E INTEIROS VÁLIDOS!')
             return
 
     if (l1 < 1 or l2 < 1 or l3 < 1):
