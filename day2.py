@@ -18,15 +18,17 @@ def main():
         l1 = float(input('insira o valor do primeiro lado: '))
         l2 = float(input('insira o valor do segundo lado: '))
         l3 = float(input('insira o valor do terceiro lado: '))
+    
     except ValueError:
-            print('INSIRA APENAS NÚMEROS DECIMAIS E INTEIROS VÁLIDOS!')
-            return
+        print('INSIRA APENAS NÚMEROS DECIMAIS E INTEIROS VÁLIDOS!')
+        return
 
-    if (l1 < 1 or l2 < 1 or l3 < 1):
-            print('ERRO: Todos os lados devem ser maiores que zero!')
-            return
+    if (l1 <= 0 or l2 <= 0 or l3 <= 0):
+        print('ERRO: Todos os lados devem ser maiores que zero!')
+        return
 
     resultado = verificar(l1, l2, l3)
+
     print(f'A afirmação de que este é um triângulo válido é:{resultado}')
 
 if __name__ == "__main__" :
