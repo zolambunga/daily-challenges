@@ -24,7 +24,7 @@ def ler(msg, minimo, maximo):
         try:
             valor = int(input(f'{msg}\n'))
             if valor < minimo or valor > maximo:
-                raise ValueError('Os números devem estar entre 1 e 100!')
+                raise ValueError(f'Os números devem estar entre {minimo} e {maximo}!')
             return valor
         except ValueError as exc:
             print(f'{VERMELHO}ERRO:{RESET}{exc}')
