@@ -43,13 +43,14 @@ def main():
     print(f'{AMARELO}Tente adivinhar um número entre 1 e 100!{RESET}')
 
     for trie in range(1, tries + 1):
+        while True:
+            try:
+                valor = ler('Tente adivinhar o número correto')
 
-        try:
-            valor = ler('Tente adivinhar o número correto')
-
-        except ValueError as exc:
-            print(f'{VERMELHO}ERRO: {exc}{RESET}')
-            return
+            except ValueError as exc:
+                print(f'{VERMELHO}ERRO: {exc}{RESET}')
+                continue
+            break
 
         if lucky == valor:
             print(
@@ -70,12 +71,12 @@ def main():
 
             else:
                 print(f'{VERMELHO}FALHASTE! {AZUL}O número é menor!{RESET}')
-
-            print(
-                f'{AMARELO}Restam apenas '
-                f'{VERMELHO}{tries - trie} '
-                f'{AMARELO}tentativas.{RESET}'
-            )
+            if tries-trie != 0:
+                print(
+                    f'{AMARELO}Restam apenas '
+                    f'{VERMELHO}{tries - trie} '
+                    f'{AMARELO}tentativas.{RESET}'
+                )
 
     else:
         print(f'{VERMELHO}GAME OVER!{RESET}')
