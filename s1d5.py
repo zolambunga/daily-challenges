@@ -1,56 +1,84 @@
+
+"""
+Analisa uma frase introduzida pelo utilizador.
+
+Calcula o número de caracteres, palavras e vogais,
+apresentando também o tipo de dados de cada variável.
+"""
+
 VERMELHO = '\033[91m'
 VERDE = '\033[92m'
 AMARELO = '\033[93m'
 AZUL = '\033[94m'
-ROXO = '\033[95m'
 CYAN = '\033[96m'
-BRANCO = '\033[97m'
 RESET = '\033[0m'
 
-def lerfrase(msg):
+VOGAIS = 'aeiouáéíóúàèìòùãõâêô'
+
+
+def ler_frase(msg):
+    """Solicita uma frase e impede a entrada de texto vazio."""
     while True:
         frase = input(msg)
+
         if not frase.strip():
             print(f'{VERMELHO}ERRO:{RESET} frase vazia!')
             print(f'{AMARELO}INSIRA UMA FRASE VÁLIDA!{RESET}')
             continue
+
         return frase
 
-def main():
-    frase=lerfrase('insira a frase:\n')
-    count_chars = len(frase)
-    count_words = len(frase.split())
-    count_vogals = 0
-    vogals = 'aeiouáéíóúàèìòùãõâêô'
-    for letra in frase.lower() :
-        if letra in vogals :
-            count_vogals += 1
+
+def contar_vogais(frase):
+    """Conta as vogais presentes na frase."""
+    return sum(1 for caractere in frase.lower() if caractere in VOGAIS)
+
+
+def analisar_frase(frase):
+    """Calcula as estatísticas da frase."""
+    return {
+        'frase': frase,
+        'count_chars': len(frase),
+        'count_words': len(frase.split()),
+        'count_vogals': contar_vogais(frase)
+    }
+
+
+def apresentar_resultados(dados):
+    """Apresenta os resultados da análise da frase."""
     print(
         f'=============='
-        f'\nA FRASE \"{CYAN}{frase}{RESET}\" TEM:'
+        f'\nA FRASE "{CYAN}{dados["frase"]}{RESET}" TEM:'
         f'\n=============='
-        f'\n{VERDE}{count_chars}{RESET} caracteres'
-        f'\n{VERDE}{count_words}{RESET} palavras'
-        f'\n{VERDE}{count_vogals}{RESET} vogais'
+        f'\n{VERDE}{dados["count_chars"]}{RESET} caracteres'
+        f'\n{VERDE}{dados["count_words"]}{RESET} palavras'
+        f'\n{VERDE}{dados["count_vogals"]}{RESET} vogais'
     )
-    variavel = {
-        'frase': frase,
-        'count_chars': count_chars,
-        'count_words': count_words,
-        'count_vogals': count_vogals,
-        'vogals': vogals,
-        'letra': letra
-    }
+
+
+def apresentar_tipos(dados):
+    """Apresenta o tipo de dados de cada variável."""
     print(
         f'=============='
         f'\nA VARIÁVEL:'
         f'\n=============='
     )
-    for name, valor in variavel.items():
+
+    for nome, valor in dados.items():
         print(
-            f'{AZUL} \'{name}\'{RESET}'
-            f' é do tipo:{AMARELO} {type(valor)}{RESET}\n', end=''
+            f'{AZUL}\'{nome}\'{RESET}'
+            f' é do tipo: {AMARELO}{type(valor)}{RESET}'
         )
 
-if __name__ == '__main__' :
+
+def main():
+    """Executa o programa principal."""
+    frase = ler_frase('Insira a frase:\n')
+    dados = analisar_frase(frase)
+
+    apresentar_resultados(dados)
+    apresentar_tipos(dados)
+
+
+if __name__ == '__main__':
     main()
