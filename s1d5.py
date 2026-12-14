@@ -9,12 +9,12 @@ RESET = '\033[0m'
 
 def lerfrase(msg):
     while True:
-        try:
-            frase = input(msg)
-            return frase
-        except NameError as exc:
-            print(f'{VERMELHO}ERRO:{RESET} {exc}')
+        frase = input(msg)
+        if not frase.strip():
+            print(f'{VERMELHO}ERRO:{RESET} frase vazia!')
             print(f'{AMARELO}INSIRA UMA FRASE VÁLIDA!{RESET}')
+            continue
+        return frase
 
 def main():
     frase=lerfrase('insira a frase:\n')
