@@ -20,17 +20,14 @@ def ler(msg):
     """
     Lê a entrada e trata possíveis exceções.
     """
-    try:
-        valor = int(input(f'{msg}\n'))
-
-    except ValueError:
-        raise ValueError('É esperado apenas números inteiros!')
-
-    if valor < 1 or valor > 100:
-        raise ValueError('Os números devem estar entre 1 e 100!')
-
-    return valor
-
+    while True:
+        try:
+            valor = int(input(f'{msg}\n'))
+            if valor < 1 or valor > 100:
+                raise ValueError('Os números devem estar entre 1 e 100!')
+            return valor
+        except ValueError as exc:
+            print(f'{VERMELHO}ERRO:{RESET}{exc}')
 
 def main():
     limpar()
@@ -43,15 +40,7 @@ def main():
     print(f'{AMARELO}Tente adivinhar um número entre 1 e 100!{RESET}')
 
     for trie in range(1, tries + 1):
-        while True:
-            try:
-                valor = ler('Tente adivinhar o número correto')
-
-            except ValueError as exc:
-                print(f'{VERMELHO}ERRO: {exc}{RESET}')
-                continue
-            break
-
+        valor = ler('Tente adivinhar o número correto')
         if lucky == valor:
             print(
                 f'{VERDE}Parabéns! Acertaste corretamente!'
@@ -62,15 +51,14 @@ def main():
             break
 
         else:
-            pts -= 100 / tries
-            if pts < 0:
-                pts *= -1
+            pts = max(0, pts - 100 / tries)
 
             if lucky > valor:
                 print(f'{VERMELHO}FALHASTE! {AZUL}O número é maior!{RESET}')
 
             else:
                 print(f'{VERMELHO}FALHASTE! {AZUL}O número é menor!{RESET}')
+            
             if tries-trie != 0:
                 print(
                     f'{AMARELO}Restam apenas '
