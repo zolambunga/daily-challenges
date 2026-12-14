@@ -16,31 +16,40 @@ def limpar():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 
-def ler(msg):
+def ler(msg, minimo, maximo):
     """
     Lê a entrada e trata possíveis exceções.
     """
     while True:
         try:
             valor = int(input(f'{msg}\n'))
-            if valor < 1 or valor > 100:
+            if valor < minimo or valor > maximo:
                 raise ValueError('Os números devem estar entre 1 e 100!')
             return valor
         except ValueError as exc:
             print(f'{VERMELHO}ERRO:{RESET}{exc}')
 
-def main():
-    limpar()
+def main(tries=3, pts=100, minimo=1, maximo=100):
+    
+    if tries <= 0:
+        raise ValueError('O número de tentativas deve ser positivo!')
 
-    lucky = random.randint(1, 100)
-    tries = 3
-    pts = 100
+    if pts < 0:
+        raise ValueError('A pontuação inicial não pode ser negativa!')
+
+    if minimo >= maximo:
+        raise ValueError('O mínimo deve ser menor que o máximo!')
+
+    limpar()
+    pontuacao_inicial = pts
+    lucky = random.randint(minimo, maximo)
+
 
     print(f'{CIANO}=== JOGO DA ADIVINHAÇÃO ==={RESET}')
     print(f'{AMARELO}Tente adivinhar um número entre 1 e 100!{RESET}')
 
     for trie in range(1, tries + 1):
-        valor = ler('Tente adivinhar o número correto')
+        valor = ler('Tente adivinhar o número correto', minimo, maximo)
         if lucky == valor:
             print(
                 f'{VERDE}Parabéns! Acertaste corretamente!'
@@ -51,7 +60,7 @@ def main():
             break
 
         else:
-            pts = max(0, pts - 100 / tries)
+            pts = max(0, pts - pontuacao_inicial / tries)
 
             if lucky > valor:
                 print(f'{VERMELHO}FALHASTE! {AZUL}O número é maior!{RESET}')
