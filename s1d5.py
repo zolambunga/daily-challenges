@@ -7,8 +7,17 @@ CYAN = '\033[96m'
 BRANCO = '\033[97m'
 RESET = '\033[0m'
 
+def lerfrase(msg):
+    while True:
+        try:
+            frase = input(msg)
+            return frase
+        except NameError as exc:
+            print(f'{VERMELHO}ERRO:{RESET} {exc}')
+            print(f'{AMARELO}INSIRA UMA FRASE VÁLIDA!{RESET}')
+
 def main():
-    frase=input('insira a frase:\n')
+    frase=lerfrase('insira a frase:\n')
     count_chars = len(frase)
     count_words = len(frase.split())
     count_vogals = 0
