@@ -33,17 +33,24 @@ def main():
         f'\n{VERDE}{count_words}{RESET} palavras'
         f'\n{VERDE}{count_vogals}{RESET} vogais'
     )
+    variavel = {
+        'frase': frase,
+        'count_chars': count_chars,
+        'count_words': count_words,
+        'count_vogals': count_vogals,
+        'vogals': vogals,
+        'letra': letra
+    }
     print(
         f'=============='
         f'\nA VARIÁVEL:'
         f'\n=============='
-        f'\n{AZUL} \'frase\'{RESET} é do tipo:{AMARELO} {type(frase)}{RESET}'
-        f'\n{AZUL} \'vogals\'{RESET} é do tipo:{AMARELO} {type(vogals)}{RESET}'
-        f'\n{AZUL} \'letra\'{RESET} é do tipo:{AMARELO} {type(letra)}{RESET}'
-        f'\n{AZUL} \'count_words\'{RESET} é do tipo:{AMARELO} {type(count_words)}{RESET}'
-        f'\n{AZUL} \'count_chars\'{RESET} é do tipo:{AMARELO} {type(count_chars)}{RESET}'
-        f'\n{AZUL} \'count_vogals\'{RESET} é do tipo:{AMARELO} {type(count_vogals)}{RESET}'
     )
+    for name, valor in variavel.items():
+        print(
+            f'{AZUL} \'{name}\'{RESET}'
+            f' é do tipo:{AMARELO} {type(valor)}{RESET}\n', end=''
+        )
 
 if __name__ == '__main__' :
     main()
