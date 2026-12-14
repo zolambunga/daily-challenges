@@ -21,9 +21,9 @@ def main():
     count_chars = len(frase)
     count_words = len(frase.split())
     count_vogals = 0
-    vogals = 'aeiouáéíóúàèìòùãõ'
-    for letra in frase :
-        if letra.lower() in vogals :
+    vogals = 'aeiouáéíóúàèìòùãõâêô'
+    for letra in frase.lower() :
+        if letra in vogals :
             count_vogals += 1
     print(
         f'=============='
