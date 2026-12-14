@@ -46,9 +46,9 @@ def main(tries=3, pts=100, minimo=1, maximo=100):
 
 
     print(f'{CIANO}=== JOGO DA ADIVINHAÇÃO ==={RESET}')
-    print(f'{AMARELO}Tente adivinhar um número entre 1 e 100!{RESET}')
+    print(f'{AMARELO}Tente adivinhar um número entre {minimo} e {maximo}!{RESET}')
 
-    for trie in range(1, tries + 1):
+    for attempt in range(1, tries + 1):
         valor = ler('Tente adivinhar o número correto', minimo, maximo)
         if lucky == valor:
             print(
@@ -56,7 +56,7 @@ def main(tries=3, pts=100, minimo=1, maximo=100):
                 f'\n{AZUL}O número sortudo é {VERDE}{lucky}{RESET}'
             )
 
-            print(f'{AMARELO}Acertaste na tentativa {trie}!{RESET}')
+            print(f'{AMARELO}Acertaste na tentativa {attempt}!{RESET}')
             break
 
         else:
@@ -68,10 +68,10 @@ def main(tries=3, pts=100, minimo=1, maximo=100):
             else:
                 print(f'{VERMELHO}FALHASTE! {AZUL}O número é menor!{RESET}')
             
-            if tries-trie != 0:
+            if tries-attempt != 0:
                 print(
                     f'{AMARELO}Restam apenas '
-                    f'{VERMELHO}{tries - trie} '
+                    f'{VERMELHO}{tries - attempt} '
                     f'{AMARELO}tentativas.{RESET}'
                 )
 
